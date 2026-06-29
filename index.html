@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="GameHub - The Ultimate Premium Gaming Store. Explore, download, and review your favorite games.">
+  <title>GameHub | Premium Gaming Store</title>
+  
+  <!-- Google Fonts: Outfit (Futuristic Headers) & Inter (Clean Body Copy) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- Main Stylesheetheet -->
+  <link rel="stylesheet" href="/src/css/style.css">
+</head>
+<body class="custom-cursor-active">
+
+  <!-- Interactive Background Canvas -->
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- Custom Cursor Elements -->
+  <div id="cursor-dot" class="cursor-dot"></div>
+  <div id="cursor-ring" class="cursor-ring"></div>
+
+  <!-- Main App Container -->
+  <div id="app-shell" class="app-shell">
+    
+    <!-- Top Header Navigation -->
+    <header class="main-header glass">
+      <div class="header-container">
+        
+        <!-- Logo -->
+        <a href="#home" class="logo clickable">
+          <svg class="logo-icon" viewBox="0 0 24 24" width="28" height="28">
+            <path fill="currentColor" d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2Zm-10 7H8v3H6v-3H3v-2h3V8h2v3h3v2Zm4.5 3c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5Zm4-3c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5Z"/>
+          </svg>
+          <span class="logo-text">GAME<span class="text-accent">HUB</span></span>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="nav-links">
+          <a href="#home" class="nav-link active" id="nav-home">Home</a>
+          <div class="nav-dropdown">
+            <span class="nav-link clickable" id="nav-categories-trigger">
+              Categories
+              <svg class="chevron-icon" viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+            </span>
+            <div class="dropdown-menu glass" id="categories-dropdown">
+              <a href="#category/Action">Action</a>
+              <a href="#category/RPG">RPG</a>
+              <a href="#category/Survival">Survival</a>
+              <a href="#category/Sandbox">Sandbox</a>
+              <a href="#category/Racing">Racing</a>
+              <a href="#category/Multiplayer">Multiplayer</a>
+              <a href="#category/Adventure">Adventure</a>
+            </div>
+          </div>
+          <a href="#wishlist" class="nav-link" id="nav-wishlist">Wishlist</a>
+        </nav>
+
+        <!-- Search Bar with Instant Results -->
+        <div class="search-container clickable">
+          <div class="search-wrapper glass">
+            <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5Zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14Z"/></svg>
+            <input type="text" id="search-input" placeholder="Search games, genres..." autocomplete="off">
+            <button id="search-clear-btn" class="clear-btn hidden">
+              <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+            </button>
+          </div>
+          <!-- Instant Search Dropdown -->
+          <div class="search-results-dropdown glass hidden" id="search-results"></div>
+        </div>
+
+        <!-- Action Items (Downloads, Theme, User) -->
+        <div class="header-actions">
+          
+          <!-- Download Manager Trigger -->
+          <button class="icon-btn clickable" id="download-panel-btn" title="Download Manager">
+            <svg viewBox="0 0 24 24" width="22" height="22">
+              <path fill="currentColor" d="M5 20h14v-2H5v2zm7-18L5.33 8.67h4V14h5.33V8.67h4L12 2z"/>
+            </svg>
+            <span class="badge hidden" id="downloads-badge">0</span>
+          </button>
+
+          <!-- Light/Dark Mode Switcher -->
+          <button class="icon-btn clickable" id="theme-toggle-btn" title="Toggle Theme">
+            <svg class="sun-icon hidden" viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5ZM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1Zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1ZM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1Zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1ZM5.99 4.58c-.39-.39-1.03-.39-1.41 0s-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58Zm12.37 12.37c-.39-.39-1.03-.39-1.41 0s-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41l-1.06-1.06Zm1.06-12.37c-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06c.39-.38.39-1.02 0-1.41ZM5.99 16.95l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06c.39-.39.39-1.03 0-1.41s-1.02-.39-1.41 0Z"/></svg>
+            <svg class="moon-icon" viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M12.3 22h-.1c-5.4 0-9.8-4.5-9.8-9.8 0-4.6 3.2-8.5 7.6-9.5.4-.1.8.2.9.6.1.4-.2.8-.6.9-3.7.8-6.4 4-6.4 7.9 0 4.5 3.7 8.2 8.2 8.2 3.9 0 7.1-2.7 7.9-6.4.1-.4.5-.6.9-.6.4.1.6.5.6.9-.9 4.5-4.8 7.7-9.2 7.7Z"/></svg>
+          </button>
+
+          <!-- User Profile Account Widget -->
+          <div class="user-profile-widget" id="user-profile-menu">
+            <!-- Guest Profile Trigger -->
+            <button class="profile-trigger clickable" id="profile-trigger-btn">
+              <img src="https://images.unsplash.com/photo-1566492031773-4f4e44671857?q=80&w=100&auto=format&fit=crop" alt="User Avatar" class="user-avatar" id="header-avatar">
+              <span class="username-text hidden-mobile" id="header-username">Sign In</span>
+            </button>
+            
+            <!-- Gamified Profile Dropdown -->
+            <div class="profile-dropdown glass hidden" id="profile-dropdown">
+              <div class="dropdown-header">
+                <p class="profile-name" id="dropdown-username">Guest Warrior</p>
+                <div class="level-indicator">
+                  <span class="level-badge" id="dropdown-level">LVL 1</span>
+                  <div class="xp-bar-container">
+                    <div class="xp-bar" id="dropdown-xp-bar" style="width: 0%"></div>
+                  </div>
+                  <span class="xp-text" id="dropdown-xp-text">0 / 100 XP</span>
+                </div>
+              </div>
+              <div class="dropdown-divider"></div>
+              <div class="wallet-display">
+                <span class="wallet-label">Gamer Wallet</span>
+                <span class="wallet-amt" id="dropdown-wallet">$150.00</span>
+              </div>
+              <div class="dropdown-divider"></div>
+              <a href="#library" class="dropdown-item">
+                <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0-2-.9-2-2V4c0-1.1-.9-2-2-2zm-1 9H9V9h10v2zm-4 4H9v-2h6v2zm4-8H9V5h10v2z"/></svg>
+                My Library
+              </a>
+              <button class="dropdown-item" id="reset-wallet-btn">
+                <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"/></svg>
+                Claim Free Funds (+$50)
+              </button>
+              <div class="dropdown-divider"></div>
+              <button class="dropdown-item logout" id="logout-btn">
+                <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/></svg>
+                Log Out
+              </button>
+            </div>
+          </div>
+
+          <!-- Mobile Menu Toggle Hamburger -->
+          <button class="hamburger-btn icon-btn clickable" id="mobile-menu-btn">
+            <svg class="hamburger-icon" viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>
+          </button>
+
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile Drawer Navigation -->
+    <div class="mobile-menu-drawer glass" id="mobile-drawer">
+      <div class="drawer-header">
+        <span class="logo-text">GAME<span class="text-accent">HUB</span></span>
+        <button class="close-btn" id="mobile-close-btn">
+          <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </div>
+      <div class="drawer-body">
+        <a href="#home" class="drawer-link active" id="drawer-home">Home</a>
+        <a href="#wishlist" class="drawer-link" id="drawer-wishlist">Wishlist</a>
+        <a href="#library" class="drawer-link" id="drawer-library">My Library</a>
+        <p class="drawer-section-title">Categories</p>
+        <div class="drawer-categories">
+          <a href="#category/Action" class="drawer-cat-link">Action</a>
+          <a href="#category/RPG" class="drawer-cat-link">RPG</a>
+          <a href="#category/Survival" class="drawer-cat-link">Survival</a>
+          <a href="#category/Sandbox" class="drawer-cat-link">Sandbox</a>
+          <a href="#category/Racing" class="drawer-cat-link">Racing</a>
+          <a href="#category/Multiplayer" class="drawer-cat-link">Multiplayer</a>
+          <a href="#category/Adventure" class="drawer-cat-link">Adventure</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Active Drawer Overlay -->
+    <div class="drawer-overlay" id="drawer-overlay"></div>
+
+    <!-- Main Dynamic Content Wrapper -->
+    <main class="main-content" id="main-content">
+      <!-- Dynamic pages rendered here via JS -->
+    </main>
+
+    <!-- Download Manager Sliding Drawer (Right Side) -->
+    <div class="download-drawer glass" id="download-drawer">
+      <div class="drawer-header">
+        <h3 class="drawer-title">Download Manager</h3>
+        <button class="close-btn clickable" id="download-close-btn">
+          <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </div>
+      <div class="drawer-body" id="download-manager-body">
+        <!-- Rendered downloads -->
+        <div class="empty-state">
+          <svg viewBox="0 0 24 24" width="60" height="60" class="empty-icon"><path fill="currentColor" d="M5 20h14v-2H5v2zm7-18L5.33 8.67h4V14h5.33V8.67h4L12 2z"/></svg>
+          <p>No active downloads</p>
+          <span>When you download or purchase a game, the installer progress will appear here.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Global Authentication Modal (Login / Sign Up) -->
+    <div class="auth-modal-wrapper hidden" id="auth-modal">
+      <div class="modal-backdrop" id="auth-modal-backdrop"></div>
+      <div class="auth-modal glass">
+        <button class="close-btn modal-close" id="auth-close-btn">
+          <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+        
+        <div class="auth-tabs">
+          <button class="auth-tab active" id="tab-login">Login</button>
+          <button class="auth-tab" id="tab-register">Register</button>
+        </div>
+
+        <!-- Login Form -->
+        <form class="auth-form" id="login-form">
+          <h3 class="auth-title">Welcome back, Commander</h3>
+          <p class="auth-subtitle">Log in to check your library and access your gamer wallet.</p>
+          <div class="form-group">
+            <label for="login-username">Gamer Tag</label>
+            <input type="text" id="login-username" required placeholder="e.g. MasterChief">
+          </div>
+          <div class="form-group">
+            <label for="login-password">Access Code</label>
+            <input type="password" id="login-password" required placeholder="••••••••">
+          </div>
+          <button type="submit" class="auth-submit-btn clickable">INITIALIZE SESSION</button>
+        </form>
+
+        <!-- Register Form -->
+        <form class="auth-form hidden" id="register-form">
+          <h3 class="auth-title">Recruit Gamer</h3>
+          <p class="auth-subtitle">Create an account to receive a starter wallet of $150.00 credits.</p>
+          <div class="form-group">
+            <label for="register-username">Gamer Tag</label>
+            <input type="text" id="register-username" required placeholder="e.g. NeoMatrix">
+          </div>
+          <div class="form-group">
+            <label for="register-email">Holomail Address</label>
+            <input type="email" id="register-email" required placeholder="e.g. player1@gamehub.net">
+          </div>
+          <div class="form-group">
+            <label for="register-password">Access Code</label>
+            <input type="password" id="register-password" required placeholder="••••••••">
+          </div>
+          <button type="submit" class="auth-submit-btn clickable">LAUNCH RECRUIT</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Toast Notification (Top Right Popups) -->
+    <div id="toast-notification" class="toast glass hidden">
+      <span id="toast-message">Task successful!</span>
+    </div>
+
+    <!-- Footer -->
+    <footer class="main-footer glass">
+      <div class="footer-container">
+        <div class="footer-brand">
+          <span class="logo-text">GAME<span class="text-accent">HUB</span></span>
+          <p>The premium portal for digital gaming distribution and community interaction.</p>
+        </div>
+        <div class="footer-links-group">
+          <div class="footer-col">
+            <h4>Explore</h4>
+            <a href="#home">Home</a>
+            <a href="#wishlist">Wishlist</a>
+            <a href="#category/RPG">RPG Games</a>
+            <a href="#category/Racing">Racing</a>
+          </div>
+          <div class="footer-col">
+            <h4>Account</h4>
+            <span class="clickable" id="footer-signin-btn">Gamer Session</span>
+            <a href="#library">My Library</a>
+            <a href="#home" id="footer-refill-btn">Refill Balance</a>
+          </div>
+          <div class="footer-col">
+            <h4>Social</h4>
+            <a href="https://discord.gg" target="_blank" rel="noopener">Discord Arena</a>
+            <a href="https://twitter.com" target="_blank" rel="noopener">Twitter Feed</a>
+            <a href="https://youtube.com" target="_blank" rel="noopener">YouTube Gameplay</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 GameHub Interactive. All rights authorized. Engineered under Antigravity Pair-Programming.</p>
+        <span class="system-status">System Status: <span class="status-online">● ONLINE</span></span>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Javascript Modules -->
+  <!-- Loaded sequentially to guarantee window scope assignment and avoid CORS blocking on file:// protocol -->
+  <script src="/src/js/data.js"></script>
+  <script src="/src/js/particles.js"></script>
+  <script src="/src/js/cursor.js"></script>
+  <script src="/src/js/auth.js"></script>
+  <script src="/src/js/favorites.js"></script>
+  <script src="/src/js/downloads.js"></script>
+  <script src="/src/js/router.js"></script>
+  <script src="/src/js/app.js"></script>
+</body>
+</html>
